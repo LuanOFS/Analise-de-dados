@@ -1,0 +1,24 @@
+#importando bibliotecas e dados
+import pandas as pd
+import numpy as np
+from ydata_profiling import ProfileReport
+df= pd.read_csv('incidium_imdb.csv')
+df.head()
+
+#Numero de linhas e colunas
+df.shape
+
+df.types
+
+#Analisar duplicatas
+df[df.duplicated()]
+
+#Analisar valores nulos
+df.isna().sum()
+
+#porcentagem de valores nulos
+round(df.isna().sum().sum()/df.size*100,1)
+
+#Gerar Report
+profile = profileReport(df,title = "Profiling Report")
+profile.to_file("desafio_report.html")
